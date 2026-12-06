@@ -39,6 +39,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        for rock in asteroids:
+            for colpo in shots:
+                if rock.collides_with(colpo):
+                    log_event("asteroid_shot")
+                    rock.split()
+                    colpo.kill()
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()
